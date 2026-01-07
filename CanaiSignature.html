@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CanaiSignature | Signature Taste, Softly Crafted</title>
+    <meta name="theme-color" content="#b8963a" />
+    <meta
+      name="description"
+      content="Experience authentic premium roti canai with CanaiSignature. Handcrafted with love using traditional Malaysian recipes."
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config to match the design system -->
+    <script>
+      tailwind.config = {
+        theme: {
+          container: {
+            center: true,
+            padding: "2rem",
+            screens: {
+              "2xl": "1400px",
+            },
+          },
+          extend: {
+            colors: {
+              border: "hsl(var(--border))",
+              input: "hsl(var(--input))",
+              ring: "hsl(var(--ring))",
+              background: "hsl(var(--background))",
+              foreground: "hsl(var(--foreground))",
+              primary: {
+                DEFAULT: "hsl(var(--primary))",
+                foreground: "hsl(var(--primary-foreground))",
+              },
+              secondary: {
+                DEFAULT: "hsl(var(--secondary))",
+                foreground: "hsl(var(--secondary-foreground))",
+              },
+              destructive: {
+                DEFAULT: "hsl(var(--destructive))",
+                foreground: "hsl(var(--destructive-foreground))",
+              },
+              muted: {
+                DEFAULT: "hsl(var(--muted))",
+                foreground: "hsl(var(--muted-foreground))",
+              },
+              accent: {
+                DEFAULT: "hsl(var(--accent))",
+                foreground: "hsl(var(--accent-foreground))",
+              },
+              popover: {
+                DEFAULT: "hsl(var(--popover))",
+                foreground: "hsl(var(--popover-foreground))",
+              },
+              card: {
+                DEFAULT: "hsl(var(--card))",
+                foreground: "hsl(var(--card-foreground))",
+              },
+            },
+            borderRadius: {
+              lg: "var(--radius)",
+              md: "calc(var(--radius) - 2px)",
+              sm: "calc(var(--radius) - 4px)",
+            },
+            fontFamily: {
+              serif: ["Playfair Display", "serif"],
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            keyframes: {
+              "accordion-down": {
+                from: { height: "0" },
+                to: { height: "var(--radix-accordion-content-height)" },
+              },
+              "accordion-up": {
+                from: { height: "var(--radix-accordion-content-height)" },
+                to: { height: "0" },
+              },
+              "fade-in": {
+                "0%": { opacity: "0", transform: "translateY(10px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              float: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-10px)" },
+              },
+            },
+            animation: {
+              "accordion-down": "accordion-down 0.2s ease-out",
+              "accordion-up": "accordion-up 0.2s ease-out",
+              "fade-in": "fade-in 0.6s ease-out forwards",
+              float: "float 3s ease-in-out infinite",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        /* Warm/Premium Gold & Cream Palette based on #b8963a */
+        --background: 40 33% 98%;
+        --foreground: 20 14% 4%;
+
+        --card: 0 0% 100%;
+        --card-foreground: 20 14% 4%;
+
+        --popover: 0 0% 100%;
+        --popover-foreground: 20 14% 4%;
+
+        /* Gold/Bronze Primary #b8963a */
+        --primary: 38 55% 47%;
+        --primary-foreground: 40 33% 98%;
+
+        --secondary: 30 20% 94%;
+        --secondary-foreground: 24 9.8% 10%;
+
+        --muted: 30 20% 94%;
+        --muted-foreground: 25 5% 45%;
+
+        --accent: 30 20% 94%;
+        --accent-foreground: 24 9.8% 10%;
+
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 60 9.1% 97.8%;
+
+        --border: 30 10% 88%;
+        --input: 30 10% 88%;
+        --ring: 38 55% 45%;
+
+        --radius: 0.75rem;
+      }
+
+      .arabic-pattern {
+        background-color: transparent;
+        background-image: radial-gradient(#b8963a 0.5px, transparent 0.5px),
+          radial-gradient(#b8963a 0.5px, #ffffff 0.5px);
+        background-size: 20px 20px;
+        background-position: 0 0, 10px 10px;
+      }
+
+      .text-gradient-gold {
+        background: linear-gradient(to right, hsl(var(--primary)), #d4af37);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Utilities */
+      .link-underline {
+        position: relative;
+      }
+      .link-underline::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -2px;
+        left: 0;
+        background-color: hsl(var(--primary));
+        transition: width 0.3s;
+      }
+      .link-underline:hover::after {
+        width: 100%;
+      }
+
+      .pulse-gentle {
+        animation: pulse-gentle 2s infinite;
+      }
+      @keyframes pulse-gentle {
+        0% {
+          box-shadow: 0 0 0 0 rgba(184, 150, 58, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(184, 150, 58, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(184, 150, 58, 0);
+        }
+      }
+
+      /* Toast Notification */
+      .toast {
+        visibility: hidden;
+        min-width: 250px;
+        background-color: hsl(var(--foreground));
+        color: hsl(var(--background));
+        text-align: center;
+        border-radius: 8px;
+        padding: 16px;
+        position: fixed;
+        z-index: 100;
+        left: 50%;
+        bottom: 30px;
+        transform: translateX(-50%);
+        font-size: 14px;
+        opacity: 0;
+        transition: opacity 0.3s, bottom 0.3s;
+      }
+
+      .toast.show {
+        visibility: visible;
+        opacity: 1;
+        bottom: 50px;
+      }
+    </style>
+  </head>
+  <body class="bg-background text-foreground antialiased font-sans">
+    <!-- Header -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent"
+      id="main-header"
+    >
+      <div class="container mx-auto px-4">
+        <nav class="flex items-center justify-between h-20">
+          <!-- Logo -->
+          <a href="#home" class="flex items-center gap-2 group">
+            <span
+              class="font-serif text-2xl font-bold text-primary group-hover:scale-105 transition-transform"
+              >CanaiSignature.</span
+            >
+          </a>
+
+          <!-- Desktop Nav -->
+          <div class="hidden lg:flex items-center gap-8">
+            <a
+              href="#home"
+              class="text-foreground/80 hover:text-primary font-medium transition-colors duration-300 link-underline"
+              >Home</a
+            >
+            <a
+              href="#shop"
+              class="text-foreground/80 hover:text-primary font-medium transition-colors duration-300 link-underline"
+              >Shop</a
+            >
+            <a
+              href="#bestseller"
+              class="text-foreground/80 hover:text-primary font-medium transition-colors duration-300 link-underline"
+              >Best Seller</a
+            >
+            <a
+              href="#about"
+              class="text-foreground/80 hover:text-primary font-medium transition-colors duration-300 link-underline"
+              >About Us</a
+            >
+          </div>
+
+          <!-- Right Actions -->
+          <div class="flex items-center gap-2">
+            <button
+              onclick="toggleSearch()"
+              class="inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors hover:text-accent-foreground h-10 w-10 hover:bg-accent"
+            >
+              <i data-lucide="search" class="h-5 w-5"></i>
+            </button>
+            <button
+              onclick="toggleCart()"
+              class="inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors hover:text-accent-foreground h-10 w-10 hover:bg-accent relative"
+            >
+              <i data-lucide="shopping-cart" class="h-5 w-5"></i>
+              <span
+                id="cart-badge"
+                class="absolute -top-1 -right-1 bg-destructive text-destructive-foreground text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden"
+                >0</span
+              >
+            </button>
+            <!-- Mobile Menu Button -->
+            <button
+              onclick="toggleMobileMenu()"
+              class="inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground h-10 w-10 lg:hidden"
+            >
+              <i data-lucide="menu" class="h-6 w-6"></i>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div
+          id="mobile-menu"
+          class="lg:hidden overflow-hidden transition-all duration-300 max-h-0 bg-background/95 backdrop-blur-md rounded-b-2xl border-b border-border/50"
+        >
+          <div class="flex flex-col gap-2 pt-4 pb-6 px-4">
+            <a
+              href="#home"
+              onclick="toggleMobileMenu()"
+              class="py-3 px-4 text-left text-foreground/80 hover:text-primary hover:bg-accent rounded-lg transition-all duration-200"
+              >Home</a
+            >
+            <a
+              href="#shop"
+              onclick="toggleMobileMenu()"
+              class="py-3 px-4 text-left text-foreground/80 hover:text-primary hover:bg-accent rounded-lg transition-all duration-200"
+              >Shop</a
+            >
+            <a
+              href="#bestseller"
+              onclick="toggleMobileMenu()"
+              class="py-3 px-4 text-left text-foreground/80 hover:text-primary hover:bg-accent rounded-lg transition-all duration-200"
+              >Best Seller</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section
+        id="home"
+        class="relative min-h-screen flex items-center justify-center overflow-hidden"
+      >
+        <div class="absolute inset-0 z-0">
+          <img
+          src="https://canai-signature-shop.lovable.app/assets/hero-bg-CrKon8Kj.jpg"
+          alt="CanaiSignature Hero" class="w-full h-full object-cover" /*
+          Tambahkan onerror untuk mengecek jika link rusak */
+          onerror="this.style.display='none'" />
+
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"
+          ></div>
+
+          <div class="absolute inset-0 arabic-pattern opacity-20"></div>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10">
+          <div class="max-w-2xl animate-fade-in">
+            <div
+              class="inline-flex items-center gap-2 bg-secondary/80 backdrop-blur-sm rounded-full px-4 py-2 mb-6"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-primary animate-pulse"
+              ></span>
+              <span class="text-sm font-medium text-secondary-foreground"
+                >Signature Taste, Softly Crafted</span
+              >
+            </div>
+
+            <h1
+              class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6"
+            >
+              Where Tradition Meets
+              <span class="text-gradient-gold">Modern Flavor</span>
+            </h1>
+
+            <p
+              class="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed"
+            >
+              Experience the authentic taste of premium roti canai, crafted with
+              love and tradition. Each layer tells a story of culinary
+              excellence.
+            </p>
+
+            <!-- UPDATED: Added See Our Menu button -->
+            <div class="flex flex-wrap gap-4">
+              <a
+                href="#shop"
+                class="inline-flex items-center justify-center gap-2 whitespace-nowrap ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground shadow-lg hover:shadow-xl hover:-translate-y-1 font-semibold h-14 rounded-xl px-10 text-lg"
+              >
+                Shop Now
+              </a>
+              <a
+                href="#bestseller"
+                class="inline-flex items-center justify-center gap-2 whitespace-nowrap ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-primary text-primary hover:bg-primary/10 font-semibold h-14 rounded-xl px-10 text-lg"
+              >
+                See Our Menu
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
+          <div
+            class="w-6 h-10 rounded-full border-2 border-muted-foreground/50 flex items-start justify-center p-2"
+          >
+            <div class="w-1.5 h-3 rounded-full bg-primary animate-pulse"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shop Section -->
+      <section id="shop" class="py-20 bg-muted/30">
+        <div class="container mx-auto px-4">
+          <div class="text-center max-w-xl mx-auto mb-12">
+            <span
+              class="text-primary font-medium tracking-wide text-sm uppercase"
+              >Our Menu</span
+            >
+            <h2 class="font-serif text-3xl font-bold mt-2">
+              Signature Collection
+            </h2>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <!-- UPDATED: Stack layout, search on top, filter on bottom, both centered -->
+          <div
+            class="flex flex-col gap-6 items-center mb-8 max-w-4xl mx-auto w-full"
+          >
+            <!-- Search -->
+            <div class="relative w-full md:w-96">
+              <i
+                data-lucide="search"
+                class="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
+              ></i>
+              <input
+                type="text"
+                id="shop-search-input"
+                oninput="handleShopSearch()"
+                placeholder="Search products..."
+                class="w-full h-10 pl-10 pr-4 rounded-full bg-card border border-border shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm transition-all"
+              />
+            </div>
+
+            <!-- Filters -->
+            <div
+              class="flex flex-wrap justify-center gap-2"
+              id="category-filters"
+            >
+              <button
+                onclick="filterCategory('all')"
+                class="filter-btn active px-4 py-2 rounded-full text-sm font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-sm transition-all"
+                data-category="all"
+              >
+                All
+              </button>
+              <button
+                onclick="filterCategory('classic')"
+                class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-sm transition-all"
+                data-category="classic"
+              >
+                Classic
+              </button>
+              <button
+                onclick="filterCategory('sweet')"
+                class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-sm transition-all"
+                data-category="sweet"
+              >
+                Sweet
+              </button>
+              <button
+                onclick="filterCategory('savory')"
+                class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-sm transition-all"
+                data-category="savory"
+              >
+                Savory
+              </button>
+            </div>
+          </div>
+
+          <!-- Shop Grid Container (Dynamic) -->
+          <div
+            id="shop-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+          >
+            <!-- Products will be rendered here by JS -->
+          </div>
+
+          <div id="no-results-message" class="hidden text-center py-12">
+            <i
+              data-lucide="search-x"
+              class="h-12 w-12 mx-auto text-muted-foreground/50 mb-4"
+            ></i>
+            <p class="text-muted-foreground">
+              No products found matching your criteria.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Best Seller Section -->
+      <section id="bestseller" class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <div
+              class="inline-flex items-center gap-2 bg-primary/10 text-primary rounded-full px-4 py-2 mb-4"
+            >
+              <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+              <span class="text-sm font-medium">Customer Favorites</span>
+            </div>
+            <h2
+              class="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4"
+            >
+              Best Sellers
+            </h2>
+          </div>
+
+          <!-- Best Seller Grid (Dynamic) -->
+          <div
+            id="bestseller-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
+          >
+            <!-- Best Sellers Rendered here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- About Us -->
+      <section id="about" class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <span
+                class="text-sm font-medium text-primary uppercase tracking-wider"
+                >About Us</span
+              >
+              <h2
+                class="font-serif text-3xl md:text-4xl font-bold text-foreground mt-2 mb-6"
+              >
+                Crafting Signature Flavors Since Day One
+              </h2>
+              <p class="text-muted-foreground mb-6 leading-relaxed">
+                CanaiSignature was born from a passion for authentic Malaysian
+                roti canai. We believe in preserving traditional recipes while
+                adding our own modern twist to create something truly special.
+              </p>
+              <p class="text-muted-foreground mb-8 leading-relaxed">
+                Every piece of roti we make is hand-stretched with care,
+                ensuring the perfect layers that make our canai irresistibly
+                crispy on the outside and soft on the inside.
+              </p>
+              <div class="grid grid-cols-2 gap-4">
+                <div
+                  class="p-4 rounded-xl bg-muted/50 animate-fade-in"
+                  style="animation-delay: 0s"
+                >
+                  <i data-lucide="heart" class="h-6 w-6 text-primary mb-2"></i>
+                  <h3 class="font-semibold text-foreground text-sm mb-1">
+                    Made with Love
+                  </h3>
+                  <p class="text-xs text-muted-foreground">
+                    Every roti is handcrafted with passion and dedication to
+                    quality.
+                  </p>
+                </div>
+                <div
+                  class="p-4 rounded-xl bg-muted/50 animate-fade-in"
+                  style="animation-delay: 0.1s"
+                >
+                  <i data-lucide="leaf" class="h-6 w-6 text-primary mb-2"></i>
+                  <h3 class="font-semibold text-foreground text-sm mb-1">
+                    Fresh Ingredients
+                  </h3>
+                  <p class="text-xs text-muted-foreground">
+                    We source only the finest, freshest ingredients for our
+                    recipes.
+                  </p>
+                </div>
+                <div
+                  class="p-4 rounded-xl bg-muted/50 animate-fade-in"
+                  style="animation-delay: 0.2s"
+                >
+                  <i data-lucide="award" class="h-6 w-6 text-primary mb-2"></i>
+                  <h3 class="font-semibold text-foreground text-sm mb-1">
+                    Authentic Recipe
+                  </h3>
+                  <p class="text-xs text-muted-foreground">
+                    Traditional Malaysian recipe passed down through
+                    generations.
+                  </p>
+                </div>
+                <div
+                  class="p-4 rounded-xl bg-muted/50 animate-fade-in"
+                  style="animation-delay: 0.3s"
+                >
+                  <i data-lucide="users" class="h-6 w-6 text-primary mb-2"></i>
+                  <h3 class="font-semibold text-foreground text-sm mb-1">
+                    Customer First
+                  </h3>
+                  <p class="text-xs text-muted-foreground">
+                    Your satisfaction is our priority, always.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="relative">
+              <div
+                class="aspect-square rounded-3xl bg-gradient-to-br from-primary/10 via-secondary/20 to-accent/30 arabic-pattern flex items-center justify-center"
+              >
+                <div class="text-center p-8">
+                  <div
+                    class="font-serif text-6xl md:text-7xl font-bold text-primary mb-4"
+                  >
+                    ☪
+                  </div>
+                  <p
+                    class="font-serif text-2xl text-foreground font-semibold mb-2"
+                  >
+                    CanaiSignature
+                  </p>
+                  <p class="text-muted-foreground italic">
+                    "Where Tradition Meets Modern Flavor"
+                  </p>
+                </div>
+              </div>
+              <div
+                class="absolute -top-4 -right-4 w-24 h-24 bg-primary/10 rounded-full blur-xl"
+              ></div>
+              <div
+                class="absolute -bottom-6 -left-6 w-32 h-32 bg-secondary/20 rounded-full blur-xl"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section id="testimonials" class="py-20 bg-muted/30">
+        <div class="container mx-auto px-4">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span
+              class="text-sm font-medium text-primary uppercase tracking-wider"
+              >Testimonials</span
+            >
+            <h2
+              class="font-serif text-3xl md:text-4xl font-bold text-foreground mt-2 mb-4"
+            >
+              What Our Customers Say
+            </h2>
+            <p class="text-muted-foreground">
+              Join thousands of satisfied customers who trust CanaiSignature for
+              their roti canai cravings.
+            </p>
+          </div>
+
+          <!-- UPDATED: Locations to Balikpapan, Sumedang, Grogot, Berau -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Review 1 -->
+            <div
+              class="bg-card rounded-2xl p-6 shadow-sm border border-border/50 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+            >
+              <div class="mb-4">
+                <i
+                  data-lucide="quote"
+                  class="h-8 w-8 text-primary/30 fill-current"
+                ></i>
+              </div>
+              <div class="flex gap-1 mb-4 text-primary">
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+              </div>
+              <p class="text-foreground/80 mb-6 text-sm leading-relaxed">
+                "The best roti canai I have ever tried! Crispy on the outside,
+                soft on the inside. The curry sauce is amazing!"
+              </p>
+              <div class="flex items-center gap-3 pt-4 border-t border-border">
+                <div
+                  class="w-10 h-10 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center text-sm"
+                >
+                  SA
+                </div>
+                <div>
+                  <p class="font-medium text-foreground text-sm">
+                    Sarah Amelia
+                  </p>
+                  <p class="text-xs text-muted-foreground">Balikpapan</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div
+              class="bg-card rounded-2xl p-6 shadow-sm border border-border/50 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+            >
+              <div class="mb-4">
+                <i
+                  data-lucide="quote"
+                  class="h-8 w-8 text-primary/30 fill-current"
+                ></i>
+              </div>
+              <div class="flex gap-1 mb-4 text-primary">
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+              </div>
+              <p class="text-foreground/80 mb-6 text-sm leading-relaxed">
+                "The Canai Cheese Melt is a winner! The cheese melts perfectly,
+                so addictive. The packaging is also super premium."
+              </p>
+              <div class="flex items-center gap-3 pt-4 border-t border-border">
+                <div
+                  class="w-10 h-10 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center text-sm"
+                >
+                  AR
+                </div>
+                <div>
+                  <p class="font-medium text-foreground text-sm">Ahmad Rizky</p>
+                  <p class="text-xs text-muted-foreground">Sumedang</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div
+              class="bg-card rounded-2xl p-6 shadow-sm border border-border/50 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+            >
+              <div class="mb-4">
+                <i
+                  data-lucide="quote"
+                  class="h-8 w-8 text-primary/30 fill-current"
+                ></i>
+              </div>
+              <div class="flex gap-1 mb-4 text-primary">
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+              </div>
+              <p class="text-foreground/80 mb-6 text-sm leading-relaxed">
+                "Finally found authentic roti canai in Indonesia! Tastes exactly
+                like in Malaysia. Will definitely order again!"
+              </p>
+              <div class="flex items-center gap-3 pt-4 border-t border-border">
+                <div
+                  class="w-10 h-10 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center text-sm"
+                >
+                  MP
+                </div>
+                <div>
+                  <p class="font-medium text-foreground text-sm">Maya Putri</p>
+                  <p class="text-xs text-muted-foreground">Grogot</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 4 -->
+            <div
+              class="bg-card rounded-2xl p-6 shadow-sm border border-border/50 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+            >
+              <div class="mb-4">
+                <i
+                  data-lucide="quote"
+                  class="h-8 w-8 text-primary/30 fill-current"
+                ></i>
+              </div>
+              <div class="flex gap-1 mb-4 text-primary">
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+              </div>
+              <p class="text-foreground/80 mb-6 text-sm leading-relaxed">
+                "WhatsApp customer service is very responsive and friendly. Fast
+                delivery, the roti arrived still warm!"
+              </p>
+              <div class="flex items-center gap-3 pt-4 border-t border-border">
+                <div
+                  class="w-10 h-10 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center text-sm"
+                >
+                  BS
+                </div>
+                <div>
+                  <p class="font-medium text-foreground text-sm">
+                    Budi Santoso
+                  </p>
+                  <p class="text-xs text-muted-foreground">Berau</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faqs" class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span
+              class="text-sm font-medium text-primary uppercase tracking-wider"
+              >FAQs</span
+            >
+            <h2
+              class="font-serif text-3xl md:text-4xl font-bold text-foreground mt-2 mb-4"
+            >
+              Frequently Asked Questions
+            </h2>
+            <p class="text-muted-foreground">
+              Got questions? We've got answers. If you don't find what you're
+              looking for, feel free to reach out via WhatsApp.
+            </p>
+          </div>
+
+          <div class="max-w-3xl mx-auto space-y-4">
+            <!-- FAQ 1 -->
+            <div
+              class="bg-card rounded-xl border border-border/50 shadow-sm overflow-hidden"
+            >
+              <button
+                onclick="toggleFaq(this)"
+                class="w-full flex items-center justify-between p-5 text-left hover:bg-muted/30 transition-colors"
+              >
+                <span class="font-medium text-foreground font-sans"
+                  >How do I place an order?</span
+                >
+                <i
+                  data-lucide="chevron-down"
+                  class="h-5 w-5 text-muted-foreground transition-transform duration-300"
+                ></i>
+              </button>
+              <div
+                class="hidden px-5 pb-5 pt-0 text-muted-foreground text-sm leading-relaxed"
+              >
+                To place an order, simply browse our menu, add items to your
+                cart using the "Add to Cart" buttons, and once you're ready,
+                click the shopping cart icon or "Order via WhatsApp" button.
+                This will redirect you to WhatsApp with your order details
+                pre-filled.
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div
+              class="bg-card rounded-xl border border-border/50 shadow-sm overflow-hidden"
+            >
+              <button
+                onclick="toggleFaq(this)"
+                class="w-full flex items-center justify-between p-5 text-left hover:bg-muted/30 transition-colors"
+              >
+                <span class="font-medium text-foreground font-sans"
+                  >What are your delivery areas?</span
+                >
+                <i
+                  data-lucide="chevron-down"
+                  class="h-5 w-5 text-muted-foreground transition-transform duration-300"
+                ></i>
+              </button>
+              <div
+                class="hidden px-5 pb-5 pt-0 text-muted-foreground text-sm leading-relaxed"
+              >
+                We currently deliver throughout the Greater Jakarta area
+                (Jabodetabek). For bulk orders or events outside this area,
+                please contact our customer support via WhatsApp.
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div
+              class="bg-card rounded-xl border border-border/50 shadow-sm overflow-hidden"
+            >
+              <button
+                onclick="toggleFaq(this)"
+                class="w-full flex items-center justify-between p-5 text-left hover:bg-muted/30 transition-colors"
+              >
+                <span class="font-medium text-foreground font-sans"
+                  >How long does delivery take?</span
+                >
+                <i
+                  data-lucide="chevron-down"
+                  class="h-5 w-5 text-muted-foreground transition-transform duration-300"
+                ></i>
+              </button>
+              <div
+                class="hidden px-5 pb-5 pt-0 text-muted-foreground text-sm leading-relaxed"
+              >
+                For Instant Delivery, orders typically arrive within 1-2 hours
+                after confirmation. Same-Day delivery usually takes 4-6 hours.
+                Please note that during peak hours or bad weather, delivery
+                times might be slightly longer.
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div
+              class="bg-card rounded-xl border border-border/50 shadow-sm overflow-hidden"
+            >
+              <button
+                onclick="toggleFaq(this)"
+                class="w-full flex items-center justify-between p-5 text-left hover:bg-muted/30 transition-colors"
+              >
+                <span class="font-medium text-foreground font-sans"
+                  >Are your products halal?</span
+                >
+                <i
+                  data-lucide="chevron-down"
+                  class="h-5 w-5 text-muted-foreground transition-transform duration-300"
+                ></i>
+              </button>
+              <div
+                class="hidden px-5 pb-5 pt-0 text-muted-foreground text-sm leading-relaxed"
+              >
+                Yes, absolutely. CanaiSignature is 100% Halal. We use only
+                premium, halal-certified ingredients in all our preparations,
+                from the dough to the fillings and sauces.
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div
+              class="bg-card rounded-xl border border-border/50 shadow-sm overflow-hidden"
+            >
+              <button
+                onclick="toggleFaq(this)"
+                class="w-full flex items-center justify-between p-5 text-left hover:bg-muted/30 transition-colors"
+              >
+                <span class="font-medium text-foreground font-sans"
+                  >Can I customize my order?</span
+                >
+                <i
+                  data-lucide="chevron-down"
+                  class="h-5 w-5 text-muted-foreground transition-transform duration-300"
+                ></i>
+              </button>
+              <div
+                class="hidden px-5 pb-5 pt-0 text-muted-foreground text-sm leading-relaxed"
+              >
+                Of course! You can request customizations like "extra crispy,"
+                "less sugar," or specific sauce separations. Just add a note
+                when you are redirected to WhatsApp before sending your order.
+              </div>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div
+              class="bg-card rounded-xl border border-border/50 shadow-sm overflow-hidden"
+            >
+              <button
+                onclick="toggleFaq(this)"
+                class="w-full flex items-center justify-between p-5 text-left hover:bg-muted/30 transition-colors"
+              >
+                <span class="font-medium text-foreground font-sans"
+                  >What payment methods do you accept?</span
+                >
+                <i
+                  data-lucide="chevron-down"
+                  class="h-5 w-5 text-muted-foreground transition-transform duration-300"
+                ></i>
+              </button>
+              <div
+                class="hidden px-5 pb-5 pt-0 text-muted-foreground text-sm leading-relaxed"
+              >
+                We accept payments via Bank Transfer (BCA, Mandiri) and major
+                E-Wallets (GoPay, OVO, Dana, ShopeePay). Payment details will be
+                provided by our admin upon order confirmation.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      id="contact"
+      class="bg-foreground text-primary-foreground pt-16 pb-8 border-t border-white/5"
+    >
+      <div class="container mx-auto px-4">
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8"
+        >
+          <div class="space-y-6">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-primary mb-4">
+                CanaiSignature.
+              </h3>
+              <p class="text-primary-foreground/70 text-sm leading-relaxed">
+                Signature Taste, Softly Crafted. Nikmati cita rasa otentik roti
+                canai premium yang dibuat dengan sepenuh hati.
+              </p>
+            </div>
+
+            <div class="flex gap-4">
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all"
+              >
+                <i data-lucide="instagram" class="w-5 h-5"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all"
+              >
+                <i data-lucide="facebook" class="w-5 h-5"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all"
+              >
+                <i data-lucide="twitter" class="w-5 h-5"></i>
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="col-span-1 md:col-span-2 lg:col-span-2 grid grid-cols-2 gap-8"
+          >
+            <div>
+              <h3 class="font-serif text-lg font-semibold mb-6 text-primary">
+                Explore
+              </h3>
+              <ul class="space-y-3 text-sm text-primary-foreground/70">
+                <li>
+                  <a
+                    href="#home"
+                    class="hover:text-primary transition-colors flex items-center gap-2"
+                    ><i data-lucide="chevron-right" class="w-3 h-3"></i> Home</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#shop"
+                    class="hover:text-primary transition-colors flex items-center gap-2"
+                    ><i data-lucide="chevron-right" class="w-3 h-3"></i> Shop
+                    Menu</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#bestseller"
+                    class="hover:text-primary transition-colors flex items-center gap-2"
+                    ><i data-lucide="chevron-right" class="w-3 h-3"></i> Best
+                    Seller</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#about"
+                    class="hover:text-primary transition-colors flex items-center gap-2"
+                    ><i data-lucide="chevron-right" class="w-3 h-3"></i> About
+                    Us</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-serif text-lg font-semibold mb-6 text-primary">
+                Support
+              </h3>
+              <ul class="space-y-3 text-sm text-primary-foreground/70">
+                <li>
+                  <a href="#" class="hover:text-primary transition-colors"
+                    >FAQs</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-primary transition-colors"
+                    >Privacy Policy</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-primary transition-colors"
+                    >Terms of Service</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-primary transition-colors"
+                    >Partnership</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="space-y-8">
+            <div>
+              <h3 class="font-serif text-lg font-semibold mb-6 text-primary">
+                Get in Touch
+              </h3>
+              <ul class="space-y-4 text-sm text-primary-foreground/70">
+                <li class="flex items-start gap-3">
+                  <i
+                    data-lucide="map-pin"
+                    class="h-5 w-5 mt-0.5 text-primary shrink-0"
+                  ></i>
+                  <span
+                    >Jl. Gunung Sari Ilir, No. 110<br />Balikpapan,
+                    Indonesia</span
+                  >
+                </li>
+                <li class="flex items-center gap-3">
+                  <i
+                    data-lucide="mail"
+                    class="h-5 w-5 text-primary shrink-0"
+                  ></i>
+                  <a
+                    href="mailto:hello@canaisignature.com"
+                    class="hover:text-white transition-colors"
+                    >hello@canaisignature.com</a
+                  >
+                </li>
+                <li class="flex items-center gap-3">
+                  <i
+                    data-lucide="clock"
+                    class="h-5 w-5 text-primary shrink-0"
+                  ></i>
+                  <span>Mon - Sun: 08.00 - 21.00 WITA</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+              <h4
+                class="text-xs font-semibold mb-3 uppercase tracking-wider text-primary/80"
+              >
+                Subscribe for Updates
+              </h4>
+              <form onsubmit="handleSubscribe(event)" class="relative">
+                <div class="flex gap-2">
+                  <input
+                    type="email"
+                    id="email-input"
+                    required
+                    placeholder="Your email address"
+                    class="w-full bg-black/20 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-primary transition-colors placeholder:text-white/20"
+                  />
+                  <button
+                    type="submit"
+                    id="subscribe-btn"
+                    class="bg-primary hover:bg-primary/90 text-primary-foreground px-3 py-2 rounded-lg transition-colors"
+                  >
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <p
+                  id="subscribe-feedback"
+                  class="hidden text-xs text-green-400 mt-2 flex items-center gap-1 animate-fade-in"
+                >
+                  <i data-lucide="check-circle" class="w-3 h-3"></i> Subscribed!
+                </p>
+              </form>
+            </div>
+
+            <button
+              onclick="checkoutViaWhatsApp()"
+              class="w-full bg-[#25D366] hover:bg-[#128C7E] text-white font-bold py-3.5 px-6 rounded-xl shadow-lg hover:shadow-green-900/20 flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5"
+            >
+              <i data-lucide="message-circle" class="h-5 w-5"></i>
+              Order via WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <div class="border-t border-white/10 mt-16 pt-8 text-center">
+          <p class="text-xs text-primary-foreground/40">
+            © 2026 CanaiSignature. Crafted with love & flour. All rights
+            reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div
+      id="cart-drawer-overlay"
+      onclick="toggleCart()"
+      class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity opacity-0"
+    ></div>
+    <div
+      id="cart-drawer"
+      class="fixed right-0 top-0 h-full w-full max-w-md bg-card shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col"
+    >
+      <div
+        class="flex items-center justify-between p-6 border-b border-border bg-background"
+      >
+        <h2 class="font-serif text-xl font-semibold flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="text-primary"></i> Your Cart
+        </h2>
+        <button onclick="toggleCart()" class="p-2 hover:bg-accent rounded-md">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <!-- Cart Items Container -->
+      <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Items injected via JS -->
+      </div>
+
+      <!-- Cart Footer -->
+      <div class="p-6 border-t border-border bg-background mt-auto">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-muted-foreground">Total</span>
+          <span id="cart-total" class="text-xl font-bold text-primary"
+            >Rp 0</span
+          >
+        </div>
+        <button
+          onclick="checkoutViaWhatsApp()"
+          class="w-full bg-primary text-primary-foreground py-3 rounded-xl font-bold shadow-lg hover:shadow-xl hover:bg-primary/90 transition-all flex justify-center items-center gap-2"
+        >
+          Checkout via WhatsApp
+          <i data-lucide="message-circle" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Drawer -->
+    <div
+      id="search-drawer-overlay"
+      onclick="toggleSearch()"
+      class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity opacity-0"
+    ></div>
+    <div
+      id="search-drawer"
+      class="fixed right-0 top-0 h-full w-full max-w-md bg-card shadow-2xl z-50 transform translate-x-full transition-transform duration-300"
+    >
+      <div class="flex items-center justify-between p-6 border-b border-border">
+        <h2 class="font-serif text-xl font-semibold flex items-center gap-2">
+          <i data-lucide="search" class="text-primary"></i> Search
+        </h2>
+        <button onclick="toggleSearch()" class="p-2 hover:bg-accent rounded-md">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <input
+          type="text"
+          id="navbar-search-input"
+          oninput="performNavbarSearch()"
+          placeholder="Search our products..."
+          class="w-full h-12 pl-4 pr-4 rounded-lg bg-secondary border border-transparent focus:bg-card focus:border-primary/50 shadow-sm focus:outline-none transition-all mb-6"
+        />
+
+        <div
+          id="navbar-search-results"
+          class="space-y-4 h-[calc(100vh-200px)] overflow-y-auto"
+        >
+          <!-- Results will appear here -->
+          <div class="text-center text-muted-foreground mt-12">
+            <i
+              data-lucide="search"
+              class="h-12 w-12 mx-auto mb-4 opacity-20"
+            ></i>
+            <p>Start typing to search...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Item added to cart!</div>
+
+    <!-- Main Logic Script -->
+    <script>
+      /* * DATA SOURCE
+       * Single source of truth for all products
+       * UPDATED: Product titles to English
+       */
+      const productsData = [
+        {
+          id: 1,
+          title: "Original Roti Canai",
+          price: 15000,
+          category: "classic",
+          isBestSeller: true,
+          isNew: false,
+          description:
+            "Our signature crispy layered flatbread served with authentic curry sauce",
+          image:
+            "https://canai-signature-shop.lovable.app/assets/canai-original-DT65byaj.jpg",
+        },
+        {
+          id: 2,
+          title: "Egg Roti Canai",
+          price: 20000,
+          category: "savory",
+          isBestSeller: true,
+          isNew: true,
+          description:
+            "Golden roti canai topped with perfectly fried egg, a breakfast favorite",
+          image:
+            "https://canai-signature-shop.lovable.app/assets/canai-telur-DwahlKPG.jpg",
+        },
+        {
+          id: 3,
+          title: "Cheese Melt Roti Canai",
+          price: 25000,
+          category: "savory",
+          isBestSeller: true,
+          isNew: false,
+          description:
+            "Crispy canai with melted mozzarella cheese, irresistibly gooey",
+          image:
+            "https://canai-signature-shop.lovable.app/assets/canai-cheese-mAuE20gO.jpg",
+        },
+        {
+          id: 4,
+          title: "Banana Chocolate Roti Canai",
+          price: 22000,
+          category: "sweet",
+          isBestSeller: false,
+          isNew: true,
+          description:
+            "Sweet delight with fresh banana slices and rich chocolate drizzle",
+          image:
+            "https://canai-signature-shop.lovable.app/assets/canai-pisang-ZLzUgpZg.jpg",
+        },
+        {
+          id: 5,
+          title: "Sardine Roti Canai",
+          price: 23000,
+          category: "savory",
+          isBestSeller: false,
+          isNew: false,
+          description:
+            "Savory sardine filling wrapped in our signature flaky bread",
+          image:
+            "https://canai-signature-shop.lovable.app/assets/canai-curry-Doie49dR.jpg",
+        },
+        {
+          id: 6,
+          title: "Chicken Curry Roti Canai",
+          price: 28000,
+          category: "classic",
+          isBestSeller: true,
+          isNew: false,
+          description:
+            "Premium canai served with rich and aromatic chicken curry",
+          image:
+            "https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=800&auto=format&fit=crop",
+        },
+      ];
+
+      /* * STATE MANAGEMENT
+       */
+      // Initialize cart from LocalStorage
+      let cart = JSON.parse(localStorage.getItem("canaiCart")) || [];
+
+      /* * INITIALIZATION
+       */
+      window.addEventListener("DOMContentLoaded", () => {
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Initial Renders
+        renderShop(productsData);
+        renderBestSellers();
+        updateCartUI();
+
+        // Setup Navbar Scroll Effect
+        setupNavbarScroll();
+      });
+
+      /* * CART LOGIC (LocalStorage Persisted)
+       */
+      function saveCart() {
+        localStorage.setItem("canaiCart", JSON.stringify(cart));
+        updateCartUI();
+      }
+
+      function addToCart(productId) {
+        const product = productsData.find((p) => p.id === productId);
+        if (!product) return;
+
+        const existingItem = cart.find((item) => item.id === productId);
+
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({
+            id: product.id,
+            title: product.title,
+            price: product.price,
+            image: product.image,
+            quantity: 1,
+          });
+        }
+
+        saveCart();
+        showToast(`Added ${product.title} to cart`);
+
+        // Optional: Open cart on add
+        // const drawer = document.getElementById("cart-drawer");
+        // if(drawer.classList.contains("translate-x-full")) toggleCart();
+      }
+
+      function removeFromCart(productId) {
+        cart = cart.filter((item) => item.id !== productId);
+        saveCart();
+      }
+
+      function updateQuantity(productId, change) {
+        const item = cart.find((item) => item.id === productId);
+        if (!item) return;
+
+        item.quantity += change;
+
+        if (item.quantity <= 0) {
+          removeFromCart(productId);
+        } else {
+          saveCart();
+        }
+      }
+
+      function updateCartUI() {
+        const cartContainer = document.getElementById("cart-items");
+        const cartTotalEl = document.getElementById("cart-total");
+        const cartBadge = document.getElementById("cart-badge");
+
+        // Update Badge
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        if (totalItems > 0) {
+          cartBadge.innerText = totalItems;
+          cartBadge.classList.remove("hidden");
+        } else {
+          cartBadge.classList.add("hidden");
+        }
+
+        // Calculate Total Price
+        const totalPrice = cart.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0
+        );
+        cartTotalEl.innerText = formatRupiah(totalPrice);
+
+        // Render Items
+        if (cart.length === 0) {
+          cartContainer.innerHTML = `
+            <div class="flex flex-col items-center justify-center h-64 text-center">
+              <i data-lucide="shopping-cart" class="h-16 w-16 text-muted-foreground/30 mb-4"></i>
+              <p class="text-muted-foreground">Your cart is empty</p>
+              <button onclick="toggleCart()" class="mt-4 text-primary font-medium hover:underline">Start Shopping</button>
+            </div>`;
+        } else {
+          cartContainer.innerHTML = cart
+            .map(
+              (item) => `
+            <div class="flex gap-4 p-3 bg-secondary/30 rounded-xl border border-border/50">
+              <img src="${item.image}" alt="${
+                item.title
+              }" class="w-16 h-16 rounded-lg object-cover bg-muted">
+              <div class="flex-1">
+                <h4 class="font-medium text-sm line-clamp-1">${item.title}</h4>
+                <p class="text-primary font-bold text-sm mt-1">${formatRupiah(
+                  item.price
+                )}</p>
+                
+                <div class="flex items-center gap-3 mt-2">
+                  <button onclick="updateQuantity(${
+                    item.id
+                  }, -1)" class="w-6 h-6 rounded-full bg-background border flex items-center justify-center hover:bg-muted">-</button>
+                  <span class="text-sm font-medium w-4 text-center">${
+                    item.quantity
+                  }</span>
+                  <button onclick="updateQuantity(${
+                    item.id
+                  }, 1)" class="w-6 h-6 rounded-full bg-background border flex items-center justify-center hover:bg-muted">+</button>
+                </div>
+              </div>
+              <button onclick="removeFromCart(${
+                item.id
+              })" class="text-muted-foreground hover:text-destructive self-start">
+                <i data-lucide="trash-2" class="h-4 w-4"></i>
+              </button>
+            </div>
+          `
+            )
+            .join("");
+        }
+        lucide.createIcons();
+      }
+
+      /* * RENDER LOGIC
+       */
+      function createProductCard(product) {
+        return `
+          <div class="product-card animate-fade-in group bg-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-border/50">
+            <div class="relative aspect-square overflow-hidden bg-muted">
+              <img src="${product.image}" alt="${
+          product.title
+        }" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <div class="absolute top-3 left-3 flex gap-2 flex-wrap">
+                ${
+                  product.isBestSeller
+                    ? `<span class="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1"><i data-lucide="star" class="h-3 w-3 fill-current"></i> Best Seller</span>`
+                    : ""
+                }
+                ${
+                  product.isNew
+                    ? `<span class="bg-secondary text-secondary-foreground text-xs font-semibold px-3 py-1 rounded-full">New</span>`
+                    : ""
+                }
+              </div>
+              <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <button onclick="addToCart(${
+                  product.id
+                })" class="bg-primary text-primary-foreground hover:bg-primary/90 shadow-md h-12 rounded-lg px-8 flex items-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                  <i data-lucide="shopping-cart" class="h-4 w-4 mr-2"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-lg font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">${
+                product.title
+              }</h3>
+              <p class="text-sm text-muted-foreground mb-3 line-clamp-2">${
+                product.description
+              }</p>
+              <div class="flex items-center justify-between">
+                <span class="text-xl font-bold text-primary">${formatRupiah(
+                  product.price
+                )}</span>
+                <button onclick="addToCart(${
+                  product.id
+                })" class="lg:hidden p-2 bg-gradient-to-r from-[hsl(38,55%,45%)] to-[hsl(38,45%,55%)] text-[hsl(40,33%,98%)] rounded-md shadow-lg">
+                  <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderShop(data) {
+        const grid = document.getElementById("shop-grid");
+        const noResults = document.getElementById("no-results-message");
+
+        if (data.length === 0) {
+          grid.innerHTML = "";
+          noResults.classList.remove("hidden");
+        } else {
+          noResults.classList.add("hidden");
+          grid.innerHTML = data
+            .map((product) => createProductCard(product))
+            .join("");
+          lucide.createIcons();
+        }
+      }
+
+      function renderBestSellers() {
+        const grid = document.getElementById("bestseller-grid");
+        const bestSellers = productsData.filter((p) => p.isBestSeller);
+        grid.innerHTML = bestSellers
+          .map((product) => createProductCard(product))
+          .join("");
+        lucide.createIcons();
+      }
+
+      /* * FILTER & SEARCH LOGIC
+       */
+      let currentCategory = "all";
+
+      function filterCategory(category) {
+        currentCategory = category;
+
+        // Update Button Styles
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          if (btn.dataset.category === category) {
+            btn.classList.add(
+              "bg-gradient-to-r",
+              "from-[hsl(38,55%,45%)]",
+              "to-[hsl(38,45%,55%)]",
+              "text-[hsl(40,33%,98%)]"
+            );
+            btn.classList.remove("bg-secondary", "text-secondary-foreground");
+          } else {
+            btn.classList.remove(
+              "bg-gradient-to-r",
+              "from-[hsl(38,55%,45%)]",
+              "to-[hsl(38,45%,55%)]",
+              "text-[hsl(40,33%,98%)]"
+            );
+            btn.classList.add("bg-secondary", "text-secondary-foreground");
+          }
+        });
+
+        // Apply Filter
+        applyShopFilters();
+      }
+
+      function handleShopSearch() {
+        applyShopFilters();
+      }
+
+      function applyShopFilters() {
+        const searchTerm = document
+          .getElementById("shop-search-input")
+          .value.toLowerCase();
+
+        const filtered = productsData.filter((product) => {
+          const matchesCategory =
+            currentCategory === "all" || product.category === currentCategory;
+          const matchesSearch =
+            product.title.toLowerCase().includes(searchTerm) ||
+            product.description.toLowerCase().includes(searchTerm);
+          return matchesCategory && matchesSearch;
+        });
+
+        renderShop(filtered);
+      }
+
+      /* * NAVBAR SEARCH (Search from Drawer)
+       */
+      function performNavbarSearch() {
+        const input = document.getElementById("navbar-search-input");
+        const filter = input.value.toLowerCase();
+        const resultsContainer = document.getElementById(
+          "navbar-search-results"
+        );
+
+        if (filter.length === 0) {
+          resultsContainer.innerHTML = `
+            <div class="text-center text-muted-foreground mt-12">
+              <i data-lucide="search" class="h-12 w-12 mx-auto mb-4 opacity-20"></i>
+              <p>Start typing to search...</p>
+            </div>`;
+          lucide.createIcons();
+          return;
+        }
+
+        const filteredProducts = productsData.filter((product) =>
+          product.title.toLowerCase().includes(filter)
+        );
+
+        if (filteredProducts.length > 0) {
+          resultsContainer.innerHTML = filteredProducts
+            .map(
+              (product) => `
+                <div class="flex items-center gap-4 p-3 rounded-lg hover:bg-muted transition-colors cursor-pointer group border border-transparent hover:border-border">
+                    <div class="h-16 w-16 rounded-md overflow-hidden bg-muted flex-shrink-0">
+                        <img src="${product.image}" alt="${
+                product.title
+              }" class="h-full w-full object-cover">
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-medium text-foreground group-hover:text-primary transition-colors">${
+                          product.title
+                        }</h4>
+                        <p class="text-sm text-primary font-bold">${formatRupiah(
+                          product.price
+                        )}</p>
+                    </div>
+                    <button onclick="addToCartFromSearch(${
+                      product.id
+                    })" class="ml-auto p-2 bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground rounded-full transition-all">
+                        <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+                    </button>
+                </div>
+            `
+            )
+            .join("");
+        } else {
+          resultsContainer.innerHTML = `
+            <div class="text-center text-muted-foreground mt-12">
+                <p>No products found matching "${input.value}"</p>
+            </div>`;
+        }
+        lucide.createIcons();
+      }
+
+      // Special helper to handle adding from search drawer (closes search, opens cart)
+      function addToCartFromSearch(id) {
+        addToCart(id);
+        toggleSearch(); // Close search
+        setTimeout(() => toggleCart(), 300); // Open cart shortly after
+      }
+
+      /* * UTILITIES & UI HELPERS
+       */
+      function formatRupiah(number) {
+        return new Intl.NumberFormat("id-ID", {
+          style: "currency",
+          currency: "IDR",
+          minimumFractionDigits: 0,
+        }).format(number);
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.innerText = message;
+        toast.className = "toast show";
+        setTimeout(() => {
+          toast.className = toast.className.replace("show", "");
+        }, 3000);
+      }
+
+      /* * UPDATED: Checkout message to English * */
+      function checkoutViaWhatsApp() {
+        if (cart.length === 0) {
+          showToast("Your cart is empty!");
+          return;
+        }
+
+        const phoneNumber = "6285753248010";
+        let message = "Hello CanaiSignature, I would like to order:\n\n";
+
+        cart.forEach((item) => {
+          message += `- ${item.title} (${item.quantity}x) - ${formatRupiah(
+            item.price * item.quantity
+          )}\n`;
+        });
+
+        const totalPrice = cart.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0
+        );
+        message += `\n*Total: ${formatRupiah(totalPrice)}*`;
+        message += "\n\nThank you!";
+
+        const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+          message
+        )}`;
+        window.open(url, "_blank");
+      }
+
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobile-menu");
+        if (menu.classList.contains("max-h-0")) {
+          menu.classList.remove("max-h-0");
+          menu.classList.add("max-h-screen", "shadow-xl");
+        } else {
+          menu.classList.add("max-h-0");
+          menu.classList.remove("max-h-screen", "shadow-xl");
+        }
+      }
+
+      function toggleCart() {
+        const drawer = document.getElementById("cart-drawer");
+        const overlay = document.getElementById("cart-drawer-overlay");
+
+        if (drawer.classList.contains("translate-x-full")) {
+          drawer.classList.remove("translate-x-full");
+          overlay.classList.remove("hidden");
+          setTimeout(() => overlay.classList.remove("opacity-0"), 10);
+        } else {
+          drawer.classList.add("translate-x-full");
+          overlay.classList.add("opacity-0");
+          setTimeout(() => overlay.classList.add("hidden"), 300);
+        }
+      }
+
+      function toggleSearch() {
+        const drawer = document.getElementById("search-drawer");
+        const overlay = document.getElementById("search-drawer-overlay");
+        const input = document.getElementById("navbar-search-input");
+
+        if (drawer.classList.contains("translate-x-full")) {
+          drawer.classList.remove("translate-x-full");
+          overlay.classList.remove("hidden");
+          setTimeout(() => {
+            overlay.classList.remove("opacity-0");
+            input.focus();
+            input.value = ""; // Clear previous search
+            performNavbarSearch();
+          }, 10);
+        } else {
+          drawer.classList.add("translate-x-full");
+          overlay.classList.add("opacity-0");
+          setTimeout(() => overlay.classList.add("hidden"), 300);
+        }
+      }
+
+      function setupNavbarScroll() {
+        window.addEventListener("scroll", () => {
+          const header = document.getElementById("main-header");
+          if (window.scrollY > 50) {
+            header.classList.remove("bg-transparent");
+            header.classList.add(
+              "bg-background",
+              "backdrop-blur-md",
+              "shadow-sm",
+              "border-b",
+              "border-border"
+            );
+          } else {
+            header.classList.add("bg-transparent");
+            header.classList.remove(
+              "bg-background",
+              "backdrop-blur-md",
+              "shadow-sm",
+              "border-b",
+              "border-border"
+            );
+          }
+        });
+      }
+
+      function toggleFaq(button) {
+        const content = button.nextElementSibling;
+        const icon = button.querySelector("i");
+
+        // Toggle hidden class
+        content.classList.toggle("hidden");
+
+        // Rotate icon
+        if (content.classList.contains("hidden")) {
+          icon.style.transform = "rotate(0deg)";
+        } else {
+          icon.style.transform = "rotate(180deg)";
+        }
+      }
+
+      // Fungsi Dummy Newsletter
+      function handleSubscribe(event) {
+        event.preventDefault(); // Mencegah reload halaman
+
+        const btn = document.getElementById("subscribe-btn");
+        const input = document.getElementById("email-input");
+        const feedback = document.getElementById("subscribe-feedback");
+        const originalContent = btn.innerHTML;
+
+        // 1. Ubah tombol jadi loading
+        btn.innerHTML =
+          '<div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>';
+        btn.disabled = true;
+
+        // 2. Simulasi proses (tunggu 1.5 detik)
+        setTimeout(() => {
+          // 3. Tampilkan pesan sukses
+          btn.innerHTML = originalContent;
+          btn.disabled = false;
+          input.value = ""; // Kosongkan input
+          feedback.classList.remove("hidden");
+
+          // 4. Hilangkan pesan sukses setelah 3 detik
+          setTimeout(() => {
+            feedback.classList.add("hidden");
+          }, 3000);
+        }, 1500);
+      }
+    </script>
+  </body>
+</html>
